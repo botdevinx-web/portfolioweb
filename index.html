@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIN X | Professional Web Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==========================================
+           DEVIN X Portfolio - Complete Single File
+           Modern Dark Theme with Neon Blue Accents
+           ========================================== */
+        
+        :root {
+            --primary-color: #00d4ff;
+            --primary-dark: #00a8cc;
+            --secondary-color: #7000ff;
+            --accent-color: #ff00aa;
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --border-color: #2a2a2a;
+            --success-color: #00ff88;
+            --error-color: #ff4444;
+            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #7000ff 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(112, 0, 255, 0.3) 100%);
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .title-line {
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-primary);
+            margin: 0 auto 3rem;
+            border-radius: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-glow {
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.8); }
+        }
+
+        .btn-outline-glow {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-outline-glow:hover {
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            font-size: 1rem;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-auth {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            font-size: 1rem;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-view {
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            padding: 10px 20px;
+            font-size: 0.8rem;
+        }
+
+        .btn-dashboard {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-dashboard:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .logo-bracket {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-greeting {
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background: var(--primary-color);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(112, 0, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) translateX(100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            font-family: var(--font-heading);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            margin-bottom: 20px;
+        }
+
+        .title-line {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .title-name {
+            display: block;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(0, 212, 255, 0.3);
+            position: relative;
+        }
+
+        .glitch {
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-typing {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-family: var(--font-heading);
+            min-height: 30px;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .mouse {
+            width: 25px;
+            height: 40px;
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll 1.5s infinite;
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-header {
+            margin-bottom: 60px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-frame {
+            position: relative;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .image-placeholder {
+            aspect-ratio: 1;
+            background: var(--gradient-glow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .frame-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .frame-corner.top-left { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .frame-corner.top-right { top: 0; right: 0; border-left: none; border-bottom: none; }
+        .frame-corner.bottom-left { bottom: 0; left: 0; border-right: none; border-top: none; }
+        .frame-corner.bottom-right { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .info-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Skills */
+        .skills-section {
+            padding-top: 40px;
+        }
+
+        .skills-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .skill-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: var(--bg-dark);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        .skill-percent {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            padding: 80px 0;
+        }
+
+        .portfolio-header {
+            margin-bottom: 60px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .project-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-icon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+            background: var(--gradient-glow);
+        }
+
+        .telegram-bg { background: linear-gradient(135deg, rgba(0, 136, 204, 0.2) 0%, rgba(0, 136, 204, 0.05) 100%); color: #0088cc; }
+        .app-bg { background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(112, 0, 255, 0.05) 100%); }
+        .game-bg { background: linear-gradient(135deg, rgba(255, 0, 170, 0.2) 0%, rgba(112, 0, 255, 0.05) 100%); color: var(--accent-color); }
+        .api-bg { background: linear-gradient(135deg, rgba(0, 255, 136, 0.2) 0%, rgba(0, 212, 255, 0.05) 100%); color: var(--success-color); }
+        .design-bg { background: linear-gradient(135deg, rgba(255, 136, 0, 0.2) 0%, rgba(255, 0, 170, 0.05) 100%); color: #ff8800; }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: var(--gradient-glow);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .project-tech span {
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-header {
+            margin-bottom: 60px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--primary-color);
+            transform: translateX(10px);
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 15px 15px 15px 45px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .form-textarea {
+            padding-left: 15px;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .form-group > i {
+            position: absolute;
+            left: 15px;
+            bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .form-input:focus + i,
+        .input-group:focus-within i {
+            color: var(--primary-color);
+        }
+
+        /* Auth Forms */
+        .auth-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 50%),
+                var(--bg-dark);
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .auth-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--primary-color);
+        }
+
+        .forgot-link {
+            color: var(--primary-color);
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .auth-footer p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .auth-footer a {
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+            font-size: 1rem;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-color);
+        }
+
+        /* Dashboard */
+        .dashboard-section {
+            padding: 60px 0;
+        }
+
+        .dashboard-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .dashboard-header {
+            margin-bottom: 40px;
+        }
+
+        .user-avatar {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .welcome-text h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .dashboard-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .dash-stat {
+            text-align: center;
+        }
+
+        .dash-stat i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .dash-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .dash-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--bg-card);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-auth {
+                display: none;
+            }
+
+            .title-name {
+                font-size: 3rem;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .dashboard-actions {
+                flex-direction: column;
+            }
+
+            .btn-dashboard {
+                width: 100%;
+            }
+        }
+
+        /* Hidden utility */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showPage('home')">
+                <span class="logo-bracket">&lt;</span>DEVIN X<span class="logo-bracket">/&gt;</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><span class="nav-link active" onclick="showPage('home')">Home</span></li>
+                <li><span class="nav-link" onclick="showPage('about')">About</span></li>
+                <li><span class="nav-link" onclick="showPage('portfolio')">Portfolio</span></li>
+                <li><span class="nav-link" onclick="showPage('contact')">Contact</span></li>
+            </ul>
+            <div class="nav-auth" id="navAuth">
+                <a href="#" class="btn btn-outline" onclick="showPage('login')">Login</a>
+                <a href="#" class="btn btn-primary" onclick="showPage('register')">Register</a>
+            </div>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active hero">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                Available for Hire
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Hello, I'm</span>
+                <span class="title-name glitch" data-text="DEVIN X">DEVIN X</span>
+            </h1>
+            <p class="hero-subtitle">Professional Web Developer</p>
+            <div class="hero-typing">
+                <span id="typing-text"></span><span class="cursor">|</span>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-glow" onclick="showPage('portfolio')">View My Work</button>
+                <button class="btn btn-outline-glow" onclick="showPage('contact')">Get In Touch</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Clients</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Years Exp</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="showPage('about')">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section about-section">
+        <div class="container">
+            <div class="about-header">
+                <h1 class="section-title">About <span class="highlight">Me</span></h1>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-astronaut"></i>
+                            <span>Developer Photo</span>
+                        </div>
+                        <div class="frame-corner top-left"></div>
+                        <div class="frame-corner top-right"></div>
+                        <div class="frame-corner bottom-left"></div>
+                        <div class="frame-corner bottom-right"></div>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h2>Full-Stack Web Developer & Digital Creator</h2>
+                    <p>Hi, I'm <strong>DEVIN X</strong> — a passionate web developer with over 5 years of experience building modern, responsive, and high-performance web applications.</p>
+                    
+                    <p>I specialize in creating seamless user experiences using cutting-edge technologies. From sleek front-end designs to robust back-end systems, I bring ideas to life through clean, efficient code.</p>
+                    
+                    <p>My journey in development started with a curiosity for how things work on the web, and has evolved into a career dedicated to crafting digital solutions that make a difference.</p>
+                    
+                    <div class="about-info">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Location: Global / Remote</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: devin@example.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Experience: 5+ Years</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3 class="skills-title">Technical <span class="highlight">Skills</span></h3>
+                <div class="skills-grid">
+                    <div class="skill-card" data-skill="95">
+                        <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                        <h4>HTML5</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    
+                    <div class="skill-card" data-skill="90">
+                        <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                        <h4>CSS3</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    
+                    <div class="skill-card" data-skill="85">
+                        <div class="skill-icon"><i class="fab fa-js"></i></div>
+                        <h4>JavaScript</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    
+                    <div class="skill-card" data-skill="80">
+                        <div class="skill-icon"><i class="fab fa-php"></i></div>
+                        <h4>PHP</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    
+                    <div class="skill-card" data-skill="75">
+                        <div class="skill-icon"><i class="fas fa-database"></i></div>
+                        <h4>MySQL</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    
+                    <div class="skill-card" data-skill="85">
+                        <div class="skill-icon"><i class="fas fa-plug"></i></div>
+                        <h4>API Integration</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO PAGE -->
+    <section id="portfolio" class="page-section portfolio-section">
+        <div class="container">
+            <div class="portfolio-header">
+                <h1 class="section-title">My <span class="highlight">Projects</span></h1>
+                <p class="section-subtitle">Showcasing my latest work across different domains</p>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Design</span>
+                        <h3>E-Commerce Platform</h3>
+                        <p>A modern, fully responsive e-commerce website with real-time inventory management and secure payment integration.</p>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon telegram-bg">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Bot Development</span>
+                        <h3>Smart Telegram Bot</h3>
+                        <p>Automated Telegram bot for customer support with AI-powered responses and multi-language support.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Node.js</span>
+                            <span>API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon app-bg">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Application</span>
+                        <h3>Task Management App</h3>
+                        <p>Collaborative project management tool with real-time updates, drag-and-drop interface, and team analytics.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon game-bg">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Game Dev</span>
+                        <h3>Browser-Based RPG</h3>
+                        <p>Multiplayer role-playing game with WebSocket integration, character progression, and interactive storytelling.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>Canvas</span>
+                            <span>WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon api-bg">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">API Development</span>
+                        <h3>RESTful API Service</h3>
+                        <p>Scalable API infrastructure with authentication, rate limiting, and comprehensive documentation.</p>
+                        <div class="project-tech">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>JWT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-icon design-bg">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-view" onclick="showComingSoon()">View Project</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">UI/UX Design</span>
+                        <h3>Dashboard Interface</h3>
+                        <p>Modern analytics dashboard with data visualization, dark mode, and customizable widgets.</p>
+                        <div class="project-tech">
+                            <span>Figma</span>
+                            <span>CSS3</span>
+                            <span>D3.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section contact-section">
+        <div class="container">
+            <div class="contact-header">
+                <h1 class="section-title">Get In <span class="highlight">Touch</span></h1>
+                <p class="section-subtitle">Have a project in mind? Let's work together!</p>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>devin@example.com</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>Available Worldwide</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Response Time</h3>
+                        <p>Within 24 Hours</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <div class="alert alert-success" id="contactSuccess">Thank you! Your message has been sent successfully.</div>
+                    <div class="alert alert-error" id="contactError">Please fill in all fields correctly.</div>
+
+                    <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="contactName" class="form-input" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="contactEmail" class="form-input" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" class="form-textarea" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            <i class="fas fa-comment" style="bottom: 45px;"></i>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page-section auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo" onclick="showPage('home')">
+                        <span class="logo-bracket">&lt;</span>DEVIN X<span class="logo-bracket">/&gt;</span>
+                    </div>
+                    <h2>Welcome Back</h2>
+                    <p>Login to your account</p>
+                </div>
+
+                <div class="alert alert-error" id="loginError">Invalid username or password.</div>
+
+                <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link" onclick="showComingSoon()">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth">Login</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a onclick="showPage('register')">Register here</a></p>
+                    <span class="back-link" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="register" class="page-section auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo" onclick="showPage('home')">
+                        <span class="logo-bracket">&lt;</span>DEVIN X<span class="logo-bracket">/&gt;</span>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Join the developer community</p>
+                </div>
+
+                <div class="alert alert-error" id="registerError">Please check your inputs.</div>
+                <div class="alert alert-success" id="registerSuccess">Registration successful! You can now login.</div>
+
+                <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regUsername" class="form-input" placeholder="Choose a username" required minlength="3">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="regEmail" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPassword" class="form-input" placeholder="Create a password" required minlength="6">
+                            <button type="button" class="toggle-password" onclick="togglePassword('regPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regConfirmPassword" class="form-input" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a onclick="showPage('login')">Login here</a></p>
+                    <span class="back-link" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page-section dashboard-section">
+        <div class="container">
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h1>Welcome, <span class="highlight" id="dashboardUsername">User</span>!</h1>
+                        <p>to DEVIN X Portfolio Dashboard</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="dash-stat">
+                        <i class="fas fa-code"></i>
+                        <span class="dash-number">50+</span>
+                        <span class="dash-label">Projects</span>
+                    </div>
+                    <div class="dash-stat">
+                        <i class="fas fa-users"></i>
+                        <span class="dash-number">30+</span>
+                        <span class="dash-label">Clients</span>
+                    </div>
+                    <div class="dash-stat">
+                        <i class="fas fa-star"></i>
+                        <span class="dash-number">100%</span>
+                        <span class="dash-label">Satisfaction</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="btn btn-dashboard" onclick="showPage('portfolio')">
+                        <i class="fas fa-briefcase"></i>
+                        View Portfolio
+                    </button>
+                    <button class="btn btn-dashboard" onclick="showPage('contact')">
+                        <i class="fas fa-envelope"></i>
+                        Contact Me
+                    </button>
+                    <button class="btn btn-dashboard" onclick="showPage('home')">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="mainFooter">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="https://twitter.com" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="https://telegram.org" target="_blank" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 DEVIN X. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DEVIN X Portfolio - JavaScript Functionality
+        // ==========================================
+
+        // Global State
+        let currentUser = null;
+        const typingTexts = [
+            "I build modern web applications",
+            "I create responsive designs",
+            "I develop secure backend systems",
+            "I integrate APIs seamlessly"
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+            initTypingEffect();
+            checkLoggedInUser();
+            
+            // Animate skill bars when about page is shown
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'about' && mutation.target.classList.contains('active')) {
+                        animateSkillBars();
+                    }
+                });
+            });
+            
+            observer.observe(document.getElementById('about'), { attributes: true });
+        });
+
+        // Navigation Functions
+        function showPage(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Update active nav state
+            const navMap = {
+                'home': 0, 'about': 1, 'portfolio': 2, 'contact': 3
+            };
+            if (navMap[pageId] !== undefined) {
+                document.querySelectorAll('.nav-link')[navMap[pageId]].classList.add('active');
+            }
+            
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+            
+            // Special handling for auth pages
+            if (pageId === 'login' || pageId === 'register') {
+                document.getElementById('mainFooter').style.display = 'none';
+            } else {
+                document.getElementById('mainFooter').style.display = 'block';
+            }
+            
+            // Animate skills if about page
+            if (pageId === 'about') {
+                setTimeout(animateSkillBars, 300);
+            }
+        }
+
+        function toggleMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Particle Animation
+        function initParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Typing Effect
+        function initTypingEffect() {
+            const typingElement = document.getElementById('typing-text');
+            if (!typingElement) return;
+            
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            
+            function type() {
+                const currentText = typingTexts[textIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                
+                let typeSpeed = isDeleting ? 50 : 100;
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typingTexts.length;
+                    typeSpeed = 500;
+                }
+                
+                setTimeout(type, typeSpeed);
+            }
+            
+            type();
+        }
+
+        // Skill Bars Animation
+        function animateSkillBars() {
+            document.querySelectorAll('.skill-card').forEach(card => {
+                const skill = card.getAttribute('data-skill');
+                const progress = card.querySelector('.skill-progress');
+                if (progress) {
+                    setTimeout(() => {
+                        progress.style.width = skill + '%';
+                    }, 100);
+                }
+            });
+        }
+
+        // Password Toggle
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // User Authentication System (LocalStorage based)
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('devinx_users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('devinx_users', JSON.stringify(users));
+        }
+
+        function hashPassword(password) {
+            // Simple hash for demo - in production use proper hashing
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash.toString(16);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            const errorAlert = document.getElementById('registerError');
+            const successAlert = document.getElementById('registerSuccess');
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showAlert(errorAlert, 'Passwords do not match.');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert(errorAlert, 'Password must be at least 6 characters.');
+                return;
+            }
+            
+            const users = getUsers();
+            
+            // Check if user exists
+            if (users.find(u => u.username === username)) {
+                showAlert(errorAlert, 'Username already exists.');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                showAlert(errorAlert, 'Email already registered.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                password: hashPassword(password),
+                created_at: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            // Show success
+            errorAlert.classList.remove('show');
+            showAlert(successAlert, 'Registration successful! Redirecting to login...');
+            
+            // Reset form
+            document.getElementById('registerForm').reset();
+            
+            // Redirect to login
+            setTimeout(() => {
+                showPage('login');
+                successAlert.classList.remove('show');
+            }, 2000);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            const errorAlert = document.getElementById('loginError');
+            const users = getUsers();
+            
+            const user = users.find(u => u.username === username && u.password === hashPassword(password));
+            
+            if (!user) {
+                showAlert(errorAlert, 'Invalid username or password.');
+                return;
+            }
+            
+            // Login successful
+            currentUser = user;
+            
+            if (rememberMe) {
+                localStorage.setItem('devinx_current_user', JSON.stringify(user));
+            } else {
+                sessionStorage.setItem('devinx_current_user', JSON.stringify(user));
+            }
+            
+            updateNavForLoggedInUser();
+            showPage('dashboard');
+            document.getElementById('dashboardUsername').textContent = user.username;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('devinx_current_user');
+            sessionStorage.removeItem('devinx_current_user');
+            updateNavForGuest();
+            showPage('home');
+        }
+
+        function checkLoggedInUser() {
+            const stored = localStorage.getItem('devinx_current_user') || sessionStorage.getItem('devinx_current_user');
+            if (stored) {
+                currentUser = JSON.parse(stored);
+                updateNavForLoggedInUser();
+            }
+        }
+
+        function updateNavForLoggedInUser() {
+            const navAuth = document.getElementById('navAuth');
+            navAuth.innerHTML = `
+                <span class="user-greeting">Hi, ${currentUser.username}!</span>
+                <a href="#" class="btn btn-primary" onclick="handleLogout()">Logout</a>
+            `;
+        }
+
+        function updateNavForGuest() {
+            const navAuth = document.getElementById('navAuth');
+            navAuth.innerHTML = `
+                <a
